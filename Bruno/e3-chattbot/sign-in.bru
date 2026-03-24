@@ -1,0 +1,23 @@
+meta {
+  name: sign-in
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8080/sign-in
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "email" : "a@a.com",
+    "password" : "root"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

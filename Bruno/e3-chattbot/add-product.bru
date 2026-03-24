@@ -1,0 +1,22 @@
+meta {
+  name: add-product
+  type: http
+  seq: 8
+}
+
+post {
+  url: http://localhost:8080/product
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name" : "rose"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

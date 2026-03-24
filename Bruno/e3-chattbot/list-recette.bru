@@ -1,0 +1,20 @@
+meta {
+  name: list-recette
+  type: http
+  seq: 8
+}
+
+get {
+  url: http://localhost:8080/recipe/list
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhQGEuY29tIn0.7ZdMu6Qgf2ChtRG_d7EvO8zfqqbG9-PtTbYElXVuiy8
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
