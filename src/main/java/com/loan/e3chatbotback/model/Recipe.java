@@ -6,6 +6,9 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Getter
 @Setter
@@ -27,5 +30,11 @@ public class Recipe {
     @ManyToOne(optional = false)
     @JsonView(RecipeView.class)
     private AppUser creator;
+
+    @ManyToMany
+    private List<Tag> tags = new ArrayList<>();
+
+    @ManyToMany
+    private List<Product> products = new ArrayList<>();
 
 }

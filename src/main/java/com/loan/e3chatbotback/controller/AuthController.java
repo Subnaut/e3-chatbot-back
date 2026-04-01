@@ -5,6 +5,12 @@ import com.loan.e3chatbotback.model.AppUser;
 import com.loan.e3chatbotback.security.AppUserDetails;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -22,6 +28,7 @@ import java.util.Map;
 
 @RestController
 @CrossOrigin
+@Tag(name = "Gestion des accès", description = "API de connexion et d'inscription utilisant des JWT")
 public class AuthController {
 
     @Autowired
@@ -32,6 +39,23 @@ public class AuthController {
     protected AuthenticationProvider authenticationProvider;
 
     @PostMapping("/sign-in")
+    @Operation(
+            summary = "Inscription",
+            description = "Envoie les information d'inscription en Json et évalue si l'email est déja utilisé")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "L'utilisateur a été créé"),
+            @ApiResponse(responseCode = "409", description = "L'email est déjà utilisé")
+    })
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(
+            required = true,
+            content = @Content(
+                    mediaType = "application/json",
+                    examples = @ExampleObject(value = """
+                                    {
+                                      "email": "john.doe@example.com",
+                                      "password": "motDePasse123"
+                                    }
+                                    """)))
     public ResponseEntity<Void> inscription(@RequestBody @Validated(AppUser.OnCreate.class) AppUser user) {
 
         //on hash le mot de passe

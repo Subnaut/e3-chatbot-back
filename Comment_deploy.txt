@@ -1,0 +1,5 @@
+docker image build -t estiam-back .
+
+Lancer le docker compose
+pour recrer toute les images docker utilisée par le fichier docker-compose.yml
+docker compose up --build

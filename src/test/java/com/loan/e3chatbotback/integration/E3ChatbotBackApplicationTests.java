@@ -1,4 +1,4 @@
-package com.loan.e3chatbotback;
+package com.loan.e3chatbotback.integration;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

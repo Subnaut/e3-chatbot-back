@@ -13,7 +13,7 @@ public class Product {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @JsonView(ProductView.class)
+    @JsonView
     private Integer id;
 
     @Column(nullable = false, unique = true)

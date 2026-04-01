@@ -1,0 +1,26 @@
+meta {
+  name: ask
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8080/ask
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhQGEuY29tIiwicm9sZSI6ImFkbWluIn0.PleGLCEFkamFNQmBXlJPmzosl5p5VAcwBDvu-MmdPfo
+}
+
+body:json {
+  {
+    "content" : "plat italien plein de fromage"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
