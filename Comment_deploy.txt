@@ -6,3 +6,14 @@ docker compose up --build
 
 Pour la clée API il faut se renseigner sur :
 Seting / Secret and variables / Repository secrets
+
+Pour que la BDD reste:
+    Dans application.properties :
+
+    spring.jpa.hibernate.ddl-auto = create --> none
+    Recrée la structure BDD a partir du code
+
+    spring.sql.init.mode = always --> never
+    Remplie la bdd a partir du data-inti.sql
+
+Flyway de spring pour faire des migrations de bdd en cas d'ajouts (évite de devoir effacer et ensuite de devoir reremplir la bdd)
